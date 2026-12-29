@@ -13,7 +13,8 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npm run electron:build
+      - run: npm run build
+      - run: npx electron-builder --win --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: GiaPhaViet-Windows-Setup
@@ -32,6 +33,7 @@ jobs:
           java-version: '17'
       - run: npm install
       - run: npm run build
+      - run: npx cap init "Gia Pha Viet" "com.giaphaviet.app" --web-dir=dist
       - run: npx cap add android
       - run: npx cap sync android
       - name: Build Debug APK
